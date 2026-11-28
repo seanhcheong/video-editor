@@ -7,7 +7,7 @@
 
 - **Canvas:** {{what's behind everything: footage, flat colour, paper, texture}}
 - **Palette:** {{background #hex, type #hex, accent #hex; which one points at things}} (measured share of pixels)
-- **Type:** {{weight, case, tracking; the closest font we use: Geist / Geist Mono only, per caption-font rule}}
+- **Type:** {{weight, case, tracking; the closest font available}}
 - **Shapes and surfaces:** {{cards, pills: radius, shadow, border; or none}}
 
 ## The motion (frame counts from 30 fps bursts)
@@ -27,7 +27,7 @@
 
 - **Where things sit:** {{bands as y ranges on 1080x1920}}
 - **Main type size:** {{px}}
-- **The person:** {{where; never a bubble, never covered}}
+- **The person:** {{where; full screen, card, cutout}}
 
 ## Signature moves (three at most)
 
@@ -39,6 +39,6 @@
 
 {{...}}
 
-## Left out / changed for my rules
+## Changed to fit my STYLE.md
 
-{{e.g. a serif replaced by Geist 800, their content replaced by mine}}
+{{what you kept, swapped or dropped, and why}}

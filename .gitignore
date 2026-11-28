@@ -5,8 +5,7 @@ out
 .env
 
 # Tools, models and virtual environments
-tools/*
-!tools/matte/
+tools/
 
 # Footage, drafts, generated sound and renders
 videos/*/footage/
@@ -17,8 +16,4 @@ videos/*/audio/sfx/
 *.wav
 .claude/settings.local.json
 
-# Edit Studio: Claude conversation per video
-.studio-session
 references/
-.studio.json
-.studio-uploads/

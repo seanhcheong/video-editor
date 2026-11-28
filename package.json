@@ -28,15 +28,13 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
-    "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "ingest": "node scripts/ingest.mjs",
     "transcribe": "tools/whisper-venv/bin/python scripts/transcribe.py",
     "master": "node scripts/master.mjs",
     "prep": "node scripts/prep.mjs",
     "finish": "node scripts/finish.mjs",
-    "desk": "node scripts/desk.mjs",
-    "ui": "node ui/server.mjs"
+    "setup": "bash scripts/setup.sh"
   },
   "allowScripts": {
     "esbuild": false
