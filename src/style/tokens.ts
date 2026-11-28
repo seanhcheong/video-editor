@@ -15,11 +15,15 @@ export const COLOR = {
   text: "#FFFFFF",
   upcoming: "rgba(255,255,255,0.55)", // caption words not yet said
   accent: "#FFD400", // emphasised words, highlights
+  paper: "#F7F7F5", // light backgrounds (paper panels in some effects)
+  line: "#E6E6E3", // borders on paper
 } as const;
 
 // Any font works: system fonts here, or load one with @remotion/google-fonts.
 export const FONT = {
   sans: "Helvetica Neue, Arial, sans-serif",
+  serif: "Georgia, 'Times New Roman', serif",
+  mono: "Menlo, Monaco, monospace",
   weight: 800,
 } as const;
 

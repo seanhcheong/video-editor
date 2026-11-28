@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Installs everything the editor needs on a Mac. Safe to re-run.
 #   bash scripts/setup.sh           core: Node, Python, ffmpeg, yt-dlp, Chrome, Claude Code, Remotion, Whisper
+#   bash scripts/setup.sh --cutout  also the person cutout (needed by effects that go behind you, ~400 MB)
 #   bash scripts/setup.sh --sound   also earshot (AI sound effects, about 3 GB with its models)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -22,7 +23,13 @@ say "Whisper (transcription)"
 uv pip install -q -p tools/whisper-venv/bin/python faster-whisper==1.2.1
 mkdir -p tools/whisper-models   # the model (~460 MB) downloads here on the first transcribe
 
-if [ "${1:-}" = "--sound" ]; then
+if [[ " $* " == *" --cutout "* ]]; then
+  say "Cutout (MediaPipe, optional)"
+  [ -x tools/cutout-venv/bin/python ] || uv venv -q -p 3.12 tools/cutout-venv
+  uv pip install -q -p tools/cutout-venv/bin/python mediapipe==0.10.21 opencv-contrib-python==4.11.0.86 numpy==1.26.4 scipy
+fi
+
+if [[ " $* " == *" --sound "* ]]; then
   say "earshot (sound effects, optional)"
   [ -d tools/earshot ] || git clone -q https://github.com/Leonxlnx/earshot tools/earshot
   [ -x tools/earshot/.venv/bin/python ] || uv venv -q -p 3.12 tools/earshot/.venv

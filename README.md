@@ -25,6 +25,7 @@ Clone https://github.com/seanhcheong/video-editor to ~/video-editor and follow t
 | [Python](https://www.python.org) 3.12 + [uv](https://github.com/astral-sh/uv) | runs Whisper in its own sandbox |
 | [Google Chrome](https://www.google.com/chrome) | Remotion draws each frame in it (only if missing) |
 | [Homebrew](https://brew.sh) | installs the system tools above (only if missing) |
+| [MediaPipe](https://ai.google.dev/edge/mediapipe) + OpenCV | *optional:* cuts you out of the footage, for effects that go behind you (~400 MB) |
 | [earshot](https://github.com/Leonxlnx/earshot) | *optional:* AI sound effects (about 3 GB) |
 
 Remotion and Whisper install inside the `~/video-editor` folder; the rest via Homebrew.
@@ -44,6 +45,16 @@ Reply with notes ("0:04 cut the um", "make 'free' the accent word") for the next
 effects to build ("a zoom on emphasised words, make it a component"), or a look to copy ("study this style: <link>").
 It all stays in the project, so every video starts where the last left off.
 
+## 17 built-in effects
+
+Ask for them by name ("Card wall on 'all my videos'", "Checklist of the 3 steps at 0:20"):
+
+Digital zoom · Card wall · Orbit · Frame break · Masthead · Zoom through · Headline wall · Checklist · Phone mockup
+· Pullback reveal · Glass type · Chart grow · Vertigo · Green screen · UI world · Paper cut · Doodle boil
+
+Twelve of them put graphics *behind* you; Claude sets up the cutout tool the first time you use one. They use your
+colours and fonts from `tokens.ts`. Ported from [claude-video-effects](https://github.com/jasonc00person/claude-video-effects) (MIT).
+
 ## Find a style to start from
 
 [**Lemo-Opuscar**](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo is a free library of 99 film styles made in
@@ -57,8 +68,9 @@ from lemo-opuscar for this video."* Claude downloads it and adapts it to your fo
 CLAUDE.md            how Claude works as your editor
 STYLE.md             your style, empty until you fill it
 src/style/           tokens.ts (colours, font, sizes) + Captions
+src/effects/         the 17 effects
 templates/Video.tsx  starter edit: cuts + captions
-scripts/             prep, transcribe, finish (render + loudness), setup
+scripts/             prep, transcribe, finish (render + loudness), cutout, setup
 videos/              one folder per video
 ```
 

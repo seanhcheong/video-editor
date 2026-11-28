@@ -13,11 +13,12 @@ If `node_modules/` or `tools/whisper-venv/` is missing, set the editor up before
 
 1. Confirm macOS. Show the user what gets installed and wait for OK: Homebrew (if missing), Node 22, Python 3.12 +
    uv, ffmpeg, yt-dlp, Google Chrome (if missing, renders frames), Remotion and faster-whisper (inside this folder).
-   Offer AI sound effects too (earshot, ~3 GB); default no.
+   Offer two extras, default no: the person cutout (needed by effects marked ✂ below, ~400 MB) and AI sound
+   effects (earshot, ~3 GB).
 2. If `brew` is missing you can't enter their password: ask them to run
    `! /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`,
    then `eval "$(/opt/homebrew/bin/brew shellenv)"` and add that line to `~/.zprofile`.
-3. Run `bash scripts/setup.sh` (`--sound` for earshot) in the background; it takes 10–15 min and is safe to re-run.
+3. Run `bash scripts/setup.sh` (add `--cutout` and/or `--sound`) in the background; it takes 10–15 min and is safe to re-run.
    On an error, fix the cause and re-run. Done when it prints `Ready.`
 4. Tell them to restart Claude in this folder (`cd ~/video-editor && claude`) and try:
    "New video: ~/Downloads/IMG_1234.MOV. It's a 30-second tip about ___."
@@ -50,6 +51,40 @@ into `tools/lemo-opuscar` if missing, read its README and that style's prompt, a
 - Before rendering: `npm run check` passes; look at stills around every cut and graphic
   (`npx remotion still <id> <tmp>/f.png --frame=<n>`); text stays inside `SAFE` from tokens.
 - Output: 1080×1920, 30 fps, H.264 BT.709, AAC, −14 LUFS. Never HDR.
+
+## Effects (`src/effects`)
+
+17 talking-head effects, ported from [claude-video-effects](https://github.com/jasonc00person/claude-video-effects)
+(MIT). Each sits in its own `<Sequence>` and takes a `shot`:
+`{ src: staticFile(...), from: <source frame at the Sequence start>, matte?, heads?, scale? }`. Colours and fonts
+come from tokens. Read the component's props in `fx.tsx` / `fx2.tsx` before using it.
+
+✂ = goes behind the person, so it needs a cutout. Make one for the stretch you need (setup `--cutout` first):
+`tools/cutout-venv/bin/python scripts/cutout/matte.py footage/source.mp4 <start_s> <end_s> videos/<slug>/matte webp`.
+If `tools/cutout-venv` is missing, run `bash scripts/setup.sh --cutout` first. It writes `<frame>.webp` + `heads.json`; pass `matte: (n) => staticFile(`<slug>/matte/${n}.webp`)`,
+`heads` (the imported JSON) and `scale: 1080 / <source width>`.
+
+| Effect | Looks like | ✂ |
+|---|---|---|
+| `DigitalZoom` | hard punch-ins on the face with a short blur snap | |
+| `CardWall` | images build outward from the head, behind the person | ✂ |
+| `Orbit` | a ring of cards circles the chest | ✂ |
+| `FrameBreak` | the shot shrinks into a post card, the head leans out of it | ✂ |
+| `Masthead` | a giant word rises letter by letter behind the head | ✂ |
+| `ZoomThrough` | rush into the face, land on the next image | |
+| `HeadlineWall` | headlines, chats and tweets slap onto the wall around the head | ✂ |
+| `Checklist` | a frosted card under the chin, rows tick off | |
+| `PhoneMockup` | a phone rises beside the person with an app | |
+| `PullbackReveal` | the shot pulls back into an editor window with a progress bar | |
+| `GlassType` | a big glass word swings in behind the head | ✂ |
+| `ChartGrow` | a line chart draws on the wall behind the person | ✂ |
+| `Vertigo` | dolly zoom: the room stretches, the person stays put (needs an empty-room photo, or `scripts/cutout/cleanplate.py`) | ✂ |
+| `GreenScreen` | the room drops to paper, an app fills the top | ✂ |
+| `UIWorld` | a paper panel with an app; images drop in; a command types | ✂ |
+| `PaperCut` | torn-paper cutout, ransom letters, pen circle | ✂ |
+| `DoodleBoil` | a chalk outline and doodles boil around the person | ✂ |
+
+Check every effect with stills: nothing over the face, text inside `SAFE`.
 
 ## Components
 
