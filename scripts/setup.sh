@@ -13,7 +13,6 @@ has brew || { echo "Homebrew is required: https://brew.sh"; exit 1; }
 for f in node@22 python@3.12 uv ffmpeg yt-dlp git; do brew list --formula "$f" >/dev/null 2>&1 || brew install "$f"; done
 has node || export PATH="$(brew --prefix)/opt/node@22/bin:$PATH"
 [ -d "/Applications/Google Chrome.app" ] || brew install --cask google-chrome
-has claude || curl -fsSL https://claude.ai/install.sh | bash
 
 say "Remotion (npm)"
 npm ci
@@ -36,4 +35,4 @@ JSON
 fi
 
 say "Check"
-node -v && ffmpeg -version | head -1 && npx tsc --noEmit && echo "Ready."
+node -v && ffmpeg -version | head -1 && npm run -s check && echo "Ready."
