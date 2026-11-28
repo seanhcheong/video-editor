@@ -6,14 +6,22 @@ rules) is yours to build, one note at a time.
 
 ## Install (macOS)
 
+Open [Claude Code](https://claude.com/claude-code) anywhere and paste:
+
+```
+Install the video editor from https://github.com/seanhcheong/video-editor: clone it to ~/video-editor and follow the INSTALL.md inside it.
+```
+
+Claude shows what it will install, asks first, and sets everything up (10–15 min). You need a Mac and a Claude
+account (Pro, Max or API).
+
+<details><summary>Prefer a terminal command?</summary>
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/seanhcheong/video-editor/main/install.sh | bash
 ```
-
-It shows what it will install and asks first. It installs to `~/video-editor`. Add `-s -- --sound` after `bash`
-for AI sound effects ([earshot](https://github.com/Leonxlnx/earshot)).
-
-You need a Mac and a Claude account (Pro, Max or API).
+Add `-s -- --sound` after `bash` for AI sound effects ([earshot](https://github.com/Leonxlnx/earshot)).
+</details>
 
 ## Start
 
@@ -31,6 +39,7 @@ Reply with notes ("0:04 cut the um", "make 'free' pop") and it renders the next 
 ## What's inside
 
 ```
+INSTALL.md           setup steps Claude follows when you paste the install prompt
 AGENTS.md            how Claude works as your editor (workflow, cuts, checks)
 STYLE.md             your style, nearly empty: fill it in as you go
 styles/TEMPLATE.md   a card for copying a look from a reference video
