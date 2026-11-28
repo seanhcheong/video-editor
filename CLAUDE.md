@@ -37,6 +37,10 @@ Reference video ("study this style: <link>"): `yt-dlp` it to a temp folder, stud
 frame-count its signature moves; write `styles/<name>.md` (font, colours, caption placement, motion timings, what
 to copy), then build with it.
 
+Lemo-Opuscar style ("use the <style> style from lemo-opuscar"): clone https://github.com/lemomo-ai/lemo-opuscar
+into `tools/lemo-opuscar` if missing, read its README and that style's prompt, and adapt it to the footage
+(talking head stays the main picture, captions stay readable). Ask before saving it to `STYLE.md`.
+
 ## Rules
 
 - Media: `staticFile("<slug>/...")` (public dir is `videos/`). Footage and drafts stay out of git.

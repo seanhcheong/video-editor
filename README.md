@@ -44,6 +44,13 @@ Reply with notes ("0:04 cut the um", "make 'free' the accent word") for the next
 effects to build ("a zoom on emphasised words, make it a component"), or a look to copy ("study this style: <link>").
 It all stays in the project, so every video starts where the last left off.
 
+## Find a style to start from
+
+[**Lemo-Opuscar**](https://github.com/lemomo-ai/lemo-opuscar) by Lemomo is a free library of 99 film styles made in
+code ([gallery](https://lemomo-ai.github.io/lemo-opuscar/)). Browse it, then tell Claude: *"Use the <style> style
+from lemo-opuscar for this video."* Claude downloads it and adapts it to your footage. Keep the parts you like in
+`STYLE.md`.
+
 ## Files
 
 ```
