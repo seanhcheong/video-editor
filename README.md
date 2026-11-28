@@ -12,6 +12,23 @@ Paste this into Claude Code:
 Clone https://github.com/seanhcheong/video-editor to ~/video-editor and follow the Setup section in its CLAUDE.md.
 ```
 
+## What gets installed
+
+| Tool | What it does |
+|---|---|
+| [Claude Code](https://claude.com/claude-code) | the editor: plans the cut, writes the edit, renders (you already have it) |
+| [Remotion](https://www.remotion.dev) | turns the edit, written as React code, into an MP4 |
+| [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | transcribes your voice with a time for every word, so captions and cuts land on words |
+| [ffmpeg](https://ffmpeg.org) | converts phone video (HDR, rotation) to clean 30 fps, sets loudness to −14 LUFS |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | downloads a reference video from a link so Claude can study its style |
+| [Node.js](https://nodejs.org) 22 | runs Remotion and the editor scripts |
+| [Python](https://www.python.org) 3.12 + [uv](https://github.com/astral-sh/uv) | runs Whisper in its own sandbox |
+| [Google Chrome](https://www.google.com/chrome) | Remotion draws each frame in it (only if missing) |
+| [Homebrew](https://brew.sh) | installs the system tools above (only if missing) |
+| [earshot](https://github.com/Leonxlnx/earshot) | *optional:* AI sound effects (about 3 GB) |
+
+Remotion and Whisper install inside the `~/video-editor` folder; the rest via Homebrew.
+
 ## Use
 
 ```bash
@@ -38,5 +55,4 @@ scripts/             prep, transcribe, finish (render + loudness), setup
 videos/              one folder per video
 ```
 
-Built on [Remotion](https://www.remotion.dev) (free for individuals and small teams; larger companies need a
-[licence](https://www.remotion.dev/license)) and [faster-whisper](https://github.com/SYSTRAN/faster-whisper).
+Remotion is free for individuals and small teams; larger companies need a [licence](https://www.remotion.dev/license).
