@@ -1,0 +1,24 @@
+node_modules
+dist
+out
+.DS_Store
+.env
+
+# Tools, models and virtual environments
+tools/*
+!tools/matte/
+
+# Footage, drafts, generated sound and renders
+videos/*/footage/
+videos/*/drafts/
+videos/*/audio/sfx/
+*.mp4
+*.mov
+*.wav
+.claude/settings.local.json
+
+# Edit Studio: Claude conversation per video
+.studio-session
+references/
+.studio.json
+.studio-uploads/
